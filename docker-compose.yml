@@ -25,7 +25,7 @@ services:
     environment:
       DATABASE_URL: postgresql://etm:etmadm@db:5432/tasks_db
       DEBUG: "True"
-      JWT_SECRET_KEY: change-me-please-in-a-real-env
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY}
       JWT_ALGORITHM: HS256
       ACCESS_TOKEN_EXPIRE_MINUTES: 15
       REFRESH_TOKEN_EXPIRE_DAYS: 7
