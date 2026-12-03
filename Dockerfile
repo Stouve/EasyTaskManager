@@ -9,6 +9,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /code
 
 # System dependencies to compile psycopg2 & pwdlib[argon2]
+# System dependencies to compile psycopg2 & pwdlib[argon2]
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     libpq-dev \
@@ -22,7 +23,7 @@ RUN pip install --no-cache-dir poetry
 COPY pyproject.toml poetry.lock ./
 
 # Install project dependencies
-RUN poetry install --only main --no-root
+RUN poetry install --with dev --no-root
 
 # Copying rest of code
 COPY . .
